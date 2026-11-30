@@ -6,7 +6,7 @@
 
 <img src="https://img.shields.io/badge/Status-Phase_4:_Use_cases-F2A900?style=for-the-badge">
 <img src="https://img.shields.io/badge/SIEM-Splunk-000000?style=for-the-badge&logo=splunk&logoColor=white">
-<img src="https://img.shields.io/badge/MITRE_ATT%26CK-Mapped-C8202F?style=for-the-badge">
+<img src="https://img.shields.io/badge/MITRE_ATT%26CK-Tagged_detections-C8202F?style=for-the-badge">
 
 </div>
 
@@ -33,7 +33,7 @@ This isn't an attack lab with staged victims. It's a dedicated SOC segment watch
 |---|---|
 | 🧠 **Real data, real cases** | Alerts come from a live network, not scripted attacks, so triage involves the same noise and judgment calls a real SOC faces |
 | 🔁 **The analyst loop** | Detect → Triage (TP / FP / benign TP) → Investigate → Write up → Tune |
-| 🗺️ **Industry language** | Detections and findings are mapped to MITRE ATT&CK |
+| 🗺️ **Industry language** | Each detection and finding is tagged with its MITRE ATT&CK technique |
 | 🧰 **Industry tooling** | Splunk, the SIEM most often named in SOC job postings, plus threat intel, SOAR, case management, and DFIR |
 | 📂 **Show the work** | Every use case, search, case file, and report lives in this repo |
 
