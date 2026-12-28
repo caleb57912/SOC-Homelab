@@ -29,16 +29,31 @@ def keep_ip(ip):
     return any(addr in net for net in KEEP_NETS)
 
 
+def is_ipv6(word):
+    candidate = word.strip("{},;()[]\"'").split("/")[0].split("%")[0]
+    if IPV6.match(candidate):
+        return True
+    try:
+        return ipaddress.ip_address(candidate).version == 6
+    except ValueError:
+        return False
+
+
+def safe_domain(domain):
+    domain = domain.lower()
+    return any(domain == safe or domain.endswith("." + safe) for safe in SAFE_DOMAINS)
+
+
 def sensitive(word, keywords):
     m = IPV4.search(word)
     if m and not keep_ip(".".join(m.groups()).replace("@", "0")):
         return True
     if MAC.search(word):
         return True
-    if IPV6.match(word.strip("{},;()[]")):
+    if is_ipv6(word):
         return True
     d = DOMAIN.search(word)
-    if d and not d.group(0).lower().endswith(SAFE_DOMAINS):
+    if d and not safe_domain(d.group(0)):
         return True
     return bool(keywords and keywords.search(word))
 
