@@ -30,9 +30,8 @@ echo
 echo "== Copies of the CA private key on this host =="
 grep -l "PRIVATE KEY" $CONF "$WORK"/*.yaml "$WORK"/*.orig 2>/dev/null
 ls "$WORK"/velociraptor-server-*.deb 2>/dev/null | sed 's/$/  (compressed: also holds the key, grep cannot see it)/'
-for c in "$WORK"/client.config.yaml; do
-  [[ -f $c ]] && { [[ $(grep -c "PRIVATE KEY" "$c") -eq 0 ]] && echo "$c: no private key (correct)" || echo "$c: CONTAINS A PRIVATE KEY"; }
-done
+c="$WORK/client.config.yaml"
+[[ -f $c ]] && { [[ $(grep -c "PRIVATE KEY" "$c") -eq 0 ]] && echo "$c: no private key (correct)" || echo "$c: CONTAINS A PRIVATE KEY"; }
 
 echo
 echo "== Recent errors =="
