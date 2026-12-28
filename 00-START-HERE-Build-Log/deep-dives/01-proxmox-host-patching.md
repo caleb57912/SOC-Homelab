@@ -72,6 +72,6 @@ pve-manager/8.4.21/2606ac850d46da29 (running kernel: 6.8.12-43-pve)
 
 Screenshots are redacted: public IPs, MAC addresses, external domains and household devices are blacked out.
 
-**pve on kernel 6.8.12-9 after patching, with the network config I backed up before touching the bridge.**
+**pve still on kernel 6.8.12-9 before the reboot, with the network config I backed up before touching the bridge.**
 
-![pve on kernel 6.8.12-9 after patching, with the network config I backed up before touching the bridge.](../../screenshots/build-log/01-proxmox-host-patching/01-pve-kernel.png)
+![pve still on kernel 6.8.12-9 before the reboot, with the network config I backed up before touching the bridge.](../../screenshots/build-log/01-proxmox-host-patching/01-pve-kernel.png)

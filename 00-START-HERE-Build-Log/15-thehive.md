@@ -1,6 +1,6 @@
 # 3.1 · TheHive: Case Management
 
-**Result:** TheHive 5.8.1 runs on thehive01 with its own Cassandra 4.1 database and Elasticsearch 8.19 index, all three inside a 6 GB VM. Cassandra and Elasticsearch require logins and listen only on localhost, so the web UI on port 9000 is the only thing reachable from the network. I created a SOC-Homelab organisation, an analyst account and a first test case, and all three services came back on their own after a reboot with the case intact.
+**Result:** TheHive 5.8.1 runs on thehive01 with its own Cassandra 4.1 database and Elasticsearch 8.19 index, all three inside a 6 GB VM. Cassandra and Elasticsearch require logins and listen only on localhost, so the web UI on port 9000 is the only thing reachable from the network. I created a SOC-Homelab organization, an analyst account and a first test case, and all three services came back on their own after a reboot with the case intact.
 
 ```mermaid
 flowchart LR
@@ -15,7 +15,7 @@ flowchart LR
 - **Cassandra 4.1.12:** cluster `thp`, password authentication, role-based authorization, localhost only, the default `cassandra` superuser replaced by `admin`, and a non-superuser `thehive` role limited to its own keyspace
 - **Elasticsearch 8.19.23:** security on, HTTP on 127.0.0.1 only without TLS, a 1 GB heap, and a `thehive` user whose role covers only `thehive*` indices instead of the superuser role the vendor guide uses
 - **TheHive 5.8.1** from the signed package, checked against its SHA256 and StrangeBee's GPG key, with its service passwords kept in a separate root-only file so `application.conf` holds no secrets
-- **First setup:** organisation SOC-Homelab, an analyst account for day-to-day work, and test case #1 with a task and an observable
+- **First setup:** organization SOC-Homelab, an analyst account for day-to-day work, and test case #1 with a task and an observable
 
 ## Issues I ran into
 | Issue | Cause | What I did |

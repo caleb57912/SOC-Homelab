@@ -13,6 +13,8 @@
 | dns01 | LXC | 10.30.0.53 | 0.5 GB | DNS logging / sinkhole |
 | velo01 | LXC | 10.30.0.22 | 1 GB | Velociraptor DFIR |
 
+RAM figures are as built. Steps 3.1 and 3.2 later raised thehive01 and shuffle01 to 6 GB each, which took the SOC to 27.5 GB.
+
 ## Decisions
 - **Scripted build.** One table drives one loop, so I can rebuild the whole SOC from this document.
 - **Fixed two gaps once, in a shared first-boot config:** the QEMU guest agent was missing, and I disabled IPv6 (my guess at the time for the block count in 1.6).

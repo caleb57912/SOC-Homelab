@@ -1,5 +1,7 @@
 # Maintenance
 
+[← Back to Scripts](../README.md)
+
 Routine upkeep scripts.
 
 | Script | Use when |

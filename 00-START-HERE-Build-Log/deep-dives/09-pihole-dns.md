@@ -146,11 +146,11 @@ The forwarder uses Splunk's default certificates without server verification. Th
 ## Backlog
 
 - DNS bypass detection: port 53/853 or known DoH endpoints to anything other than 10.30.0.53, using the UDR logs
-- Field extractions so `domain`, `src_ip` and `qtype` don't need `rex`
+- Field extractions so `domain`, `src_ip` and `qtype` don't need `rex` (done in step 2.6, with CIM names)
 - Filter `.localdomain` and reverse-lookup noise
 - TLS between forwarder and indexer
 - Non-root admin user in the container
-- Feed MISP indicators into the blocklist (step 2.6)
+- Feed MISP indicators into the blocklist (still open after step 2.6)
 
 ## Evidence
 

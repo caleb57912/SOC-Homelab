@@ -179,7 +179,7 @@ It returned `"login":"shuffle@soc.lan"`, `"name":"Shuffle"`, `"hasKey":true`, `"
 
 ### Which app
 
-Searching Shuffle's public catalogue for TheHive returned a single app, **TheHive** (Case, Alert, Task, Observable). I first took it for Shuffle's old TheHive 4 app. Two things settled it. Its actions carry HTTP method badges ("POST Create alert"), which marks an OpenAPI-based app. And the first run's result showed the URL it called: `http://10.30.0.21:9000/api/v1/alert`, TheHive 5's API. The app's authentication holds TheHive's URL and the API key, encrypted with the modifier from `.env`.
+Searching Shuffle's public catalog for TheHive returned a single app, **TheHive** (Case, Alert, Task, Observable). I first took it for Shuffle's old TheHive 4 app. Two things settled it. Its actions carry HTTP method badges ("POST Create alert"), which marks an OpenAPI-based app. And the first run's result showed the URL it called: `http://10.30.0.21:9000/api/v1/alert`, TheHive 5's API. The app's authentication holds TheHive's URL and the API key, encrypted with the modifier from `.env`.
 
 ### Issue: the workflow started at the wrong node
 
@@ -297,7 +297,7 @@ My description field read `"Splunk alert $exec.search_name. Signature: $exec.res
 | `$exec.search_name` | The Splunk alert's name |
 | `$exec.result.<field>` | Fields from the first result row (Splunk's webhook action sends only that row) |
 
-`tlp` and `pap` are 2 (AMBER) because these alerts carry internal addresses. The next test (`manual-test-005`) returned 201, and TheHive showed the alert with type `splunk`, source `splunk01`, tags `splunk` and `suricata`, severity medium and two `ip` observables. TheHive displays observables defanged (`192[.]168[.]1[.]1`) so they can't be clicked by accident; the stored values are unchanged.
+`tlp` and `pap` are 2 (AMBER) because these alerts carry internal addresses. The next test (`manual-test-005`) returned 201, and TheHive showed the alert with type `splunk`, source `splunk01`, tags `splunk` and `suricata`, severity medium and two `ip` observables. TheHive displays observables defanged (`192[.]168[.]1[.]11`) so they can't be clicked by accident; the stored values are unchanged.
 
 ```mermaid
 flowchart LR
@@ -517,9 +517,9 @@ That meets the Phase 3 gate: a test alert reaches TheHive with enrichment.
 
 ![Images pinned at 2.3.0 (security at latest with its digest), all containers up, only 3001 and 3443 on all addresses, the OpenSearch login at 200, and the TheHive API key tested as shuffle@soc.lan.](../../screenshots/build-log/16-shuffle/01-images-start-ports-key-test.png)
 
-**The only TheHive app in Shuffle's public catalogue.**
+**The only TheHive app in Shuffle's public catalog.**
 
-![The only TheHive app in Shuffle's public catalogue.](../../screenshots/build-log/16-shuffle/02-thehive-app-catalogue.png)
+![The only TheHive app in Shuffle's public catalog.](../../screenshots/build-log/16-shuffle/02-thehive-app-catalogue.png)
 
 **The TheHive node with the POST Create alert action and its authentication, next to the unconnected placeholder start node.**
 
@@ -637,7 +637,6 @@ That meets the Phase 3 gate: a test alert reaches TheHive with enrichment.
 - Watch for Orborus recreating app services at three copies (after app updates or restarts) and scale them back; find a supported way to set the count
 - Decide on `tenzir-node` (about 660 MB, unpinned `main` image): find how Shuffle starts it and whether it can be disabled
 - Avoid restarting the worker while runs are in flight; it orphans their results
-
 - A trusted certificate for Shuffle (3443 serves a self-signed one, and Splunk's webhook action doesn't verify certificates)
 - Make `results_link` usable: a Pi-hole DNS record for `splunk01`, or Splunk's server name set to its IP
 - Escape double quotes in Splunk field values before they go into the webhook, so a signature containing `"` can't break the JSON body

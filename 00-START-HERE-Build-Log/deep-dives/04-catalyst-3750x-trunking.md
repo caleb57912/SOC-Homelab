@@ -157,7 +157,7 @@ Both trunks are up and forwarding only VLANs 1 and 30, Gi1/0/3 is shut, routing 
 - VTY `access-class` limiting SSH to my workstation
 - Remove the legacy VLANs
 - Back up the config to the repo with secrets scrubbed
-- SPAN session to the sensor NIC (step 2.7)
+- SPAN session to the sensor NIC (done in step 2.7)
 
 ## Evidence
 

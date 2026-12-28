@@ -167,7 +167,7 @@ Test-NetConnection 10.30.0.22 -Port 8000 | Select-Object TcpTestSucceeded
 Start-Process msiexec -ArgumentList '/i',"$env:USERPROFILE\Downloads\velo-client-0.77.1-soc.msi",'/qn' -Wait; Get-Service Velociraptor | Select-Object Status,StartType
 ```
 
-Result: `True`, then `Running` / `Automatic`. The existing UDM rules already allowed my PC's network to reach the SOC VLAN on 8000.
+Result: `True`, then `Running` / `Automatic`. The existing UDR rules already allowed my PC's network to reach the SOC VLAN on 8000.
 
 ### Enrollment
 

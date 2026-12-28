@@ -25,7 +25,7 @@ flowchart LR
 | `wazuh` | Endpoint alerts, FIM, vulnerabilities |
 | `intel` | Threat-intel IOCs and matches |
 
-I split the data so searches stay fast, retention can be set per data type, and access can be granted per role. Nothing lands in `main`.
+I split the data so searches stay fast, retention can be set per data type, and access can be granted per role. Nothing lands in `main`. Step 2.7 later gave Zeek and Suricata their own indexes (`zeek`, `suricata`), and step 3.4 added `baseline`.
 
 ## Decisions
 - **I created the admin through `user-seed.conf`** before the first start, so there were never default credentials. Splunk deletes the file after reading it.

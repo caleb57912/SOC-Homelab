@@ -168,7 +168,7 @@ The thresholds below are the tuned ones from [the recorded week](#threshold-tuni
 | 23 or more | Pi-hole, UDR and Proxmox syslog, Sysmon, Security, Application, Suricata, Wazuh, Zeek conn/dns/ssl/http/files/notice | 3 h |
 | 20 to 22 | `zeek:weird`, `zeek:x509` | 8 h |
 | 8 to 19 | System, `zeek:software`, `zeek:known_services` | 26 h |
-| Under 8 | PowerShell, `zeek:dhcp`, `zeek:known_hosts`, `zeek:ssh` | 74 h |
+| Under 8 | PowerShell, `zeek:dhcp`, `zeek:known_hosts` | 74 h |
 | Seen on fewer than 2 days | Catalyst syslog, `intel` | Not expected yet |
 
 A source that stops entirely shows `none in 15 days` because the `coalesce` counts it as silent since the start of the window.
@@ -277,7 +277,7 @@ The longest gap per source over the eight full days before 11/04:
 
 I hadn't used SSH all week, so the question was whether the sensor had gone blind to it. I opened one session from my PC to splunk01 (`ssh caleb@10.30.0.10 exit`) and searched `index=zeek sourcetype=zeek:ssh | table _time id.orig_h id.resp_h auth_success client server` over the last 15 minutes: one row, 192.168.1.11 → 10.30.0.10, `auth_success=true`. The SPAN copies PC traffic up to three times, but Zeek tracks a connection by its addresses and ports, so the copies merge into one `ssh.log` entry. The pipeline worked; the source was simply idle.
 
-The alert did its job: a source that had always reported stopped, and it said so. The silence was explained by my own behaviour, which is a tuning result, not a broken detection.
+The alert did its job: a source that had always reported stopped, and it said so. The silence was explained by my own behavior, which is a tuning result, not a broken detection.
 
 ### Threshold tuning
 

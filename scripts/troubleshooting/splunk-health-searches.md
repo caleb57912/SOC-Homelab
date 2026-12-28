@@ -108,7 +108,6 @@ index=_internal source=*license_usage.log* type=Usage earliest=-7d@d | timechart
 index=_internal source=*license_usage.log* type=Usage earliest=-1d@d | stats sum(b) as bytes by idx | eval MB=round(bytes/1048576,1) | sort - MB
 ```
 
-
 License usage per index per day, one column per index:
 
 ```

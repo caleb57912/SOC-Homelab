@@ -1,11 +1,13 @@
 # Scripts
 
+[← Back to SOC Homelab](../README.md)
+
 Scripts I use to build and run the SOC. Anything I'd otherwise type by hand more than once ends up here.
 
 | Folder | Purpose |
 | --- | --- |
 | [`deployment/`](deployment) | Onboarding a system into the SOC: agents, log forwarding, config |
-| [`maintenance/`](maintenance) | Routine upkeep: patching, config backups, publishing evidence |
+| [`maintenance/`](maintenance) | Routine upkeep: hash-checked file copies, Shuffle scaling, process-list triage, redacting evidence |
 | [`troubleshooting/`](troubleshooting) | Checks I run when data stops flowing or something looks wrong |
 
 ## Index

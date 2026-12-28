@@ -18,6 +18,8 @@ With the network proven, I built the eight systems that make up the SOC. I wante
 
 DNS and Velociraptor run as containers. That saved about 1.5 GB against full VMs, and that's what let MISP fit under the cap.
 
+RAM figures are as built. Steps 3.1 and 3.2 later raised thehive01 and shuffle01 to 6 GB each, which took the SOC to 27.5 GB.
+
 ## First-boot config
 
 Two things had come up earlier, and I fixed both in one cloud-init vendor snippet that every VM gets:

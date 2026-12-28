@@ -1,5 +1,7 @@
 # Troubleshooting
 
+[← Back to Scripts](../README.md)
+
 Checks I run when a data source goes quiet or something looks off.
 
 | Script | Use when |
