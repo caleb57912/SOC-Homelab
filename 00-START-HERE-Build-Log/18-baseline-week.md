@@ -15,7 +15,7 @@ flowchart LR
 - **A summary index** `baseline`, defined alongside the other seven indexes; its `stash` events don't count against the license
 - **A daily report** `SOC - Baseline daily summary` (cron `15 0 * * *`): `tstats` counts per index, sourcetype, source and host by hour, then `collect` writes events and active hours for the previous UTC day
 - **A dashboard** `SOC - Baseline week` in Dashboard Studio: last-day tiles, a silence check, daily events per index, per-source volume and active hours, and a log-scale trend
-- **A silence alert** `SOC - Baseline silent log source` (cron `20 * * * *`): sources seen on two or more baseline days are expected, each with a threshold from its own behaviour (3, 8, 26 or 74 hours; 168 for `zeek:ssh`, 336 for Catalyst syslog), one alert per silent source, throttled for 12 hours
+- **A silence alert** `SOC - Baseline silent log source` (cron `20 * * * *`): sources seen on two or more baseline days are expected, each with a threshold from its own behavior (3, 8, 26 or 74 hours; 168 for `zeek:ssh`, 336 for Catalyst syslog), one alert per silent source, throttled for 12 hours
 - **The definitions in the repo:** both saved searches and the dashboard JSON under `siem/splunk/`
 
 ## What normal looks like

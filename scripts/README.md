@@ -1,11 +1,13 @@
 # Scripts
 
+[← Back to SOC Homelab](../README.md)
+
 Scripts I use to build and run the SOC. Anything I'd otherwise type by hand more than once ends up here.
 
 | Folder | Purpose |
 | --- | --- |
 | [`deployment/`](deployment) | Onboarding a system into the SOC: agents, log forwarding, config |
-| [`maintenance/`](maintenance) | Routine upkeep: patching, config backups, publishing evidence |
+| [`maintenance/`](maintenance) | Routine upkeep: hash-checked file copies, Shuffle scaling, process-list triage, redacting evidence |
 | [`troubleshooting/`](troubleshooting) | Checks I run when data stops flowing or something looks wrong |
 
 ## Index
@@ -58,6 +60,6 @@ Response build order: `install-thehive.sh java|cassandra|elasticsearch|thehive` 
 
 Sensor build order: `catalyst-span.ios` → `setup-span-bridge.sh` → `add-swapfile.sh` → `setup-sensor-capture-nic.sh` → `install-zeek.sh` → `install-suricata.sh` → `configure-sensor-ingest.sh` → `install-universal-forwarder.sh --group zeek --group suricata` → `test-nids-pipeline.sh`.
 
-The `.ios` files apply under a `reload in 10` timer. After checking the `show` output, run `reload cancel` and `write memory`.
+The `.ios` files that change ports apply under a `reload in 10` timer. After checking the `show` output, run `reload cancel` and `write memory`. `catalyst-logging-ntp.ios` has no timer and saves the config itself.
 
 Secrets never go in these scripts. Anything sensitive is prompted for or generated at run time.

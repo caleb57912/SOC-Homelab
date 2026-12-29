@@ -100,6 +100,8 @@ for i in os network dns wazuh intel; do sudo -u splunk /opt/splunk/bin/splunk ad
 
 I kept everything out of `main` so each search only scans the data it needs, retention can differ per type (DNS is high-volume and short-lived), and roles can be scoped per index. I run the CLI as `splunk`, never root, so it doesn't create root-owned files under `/opt/splunk` that the service then can't read.
 
+Step 2.7 later gave Zeek and Suricata their own indexes (`zeek`, `suricata`), and step 3.4 added `baseline`.
+
 ## Receiving
 
 ```bash

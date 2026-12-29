@@ -18,7 +18,7 @@ flowchart LR
 - **Secrets replaced before first start:** a generated OpenSearch admin password instead of the one published in the repo, and an encryption key for stored app credentials
 - **A TheHive service account** (`shuffle@soc.lan`, analyst, API key only) and a test workflow that created an alert in TheHive
 - **A Splunk alert on my Suricata test rule** with a webhook action, and a Shuffle workflow that turns its payload into a TheHive alert with IP observables
-- **Enrichment:** MISP (own read-only, IP-locked key), VirusTotal and AbuseIPDB lookups for the destination IP, summarised in the alert so the verdict is visible without leaving TheHive
+- **Enrichment:** MISP (own read-only, IP-locked key), VirusTotal and AbuseIPDB lookups for the destination IP, summarized in the alert so the verdict is visible without leaving TheHive
 
 ## Issues I ran into
 | Issue | Cause | What I did |

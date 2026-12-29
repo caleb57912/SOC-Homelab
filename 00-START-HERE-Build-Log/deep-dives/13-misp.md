@@ -147,7 +147,7 @@ sudo -u www-data $CAKE Admin setSetting Security.alert_on_suspicious_logins true
 
 The encryption key protects secrets MISP stores in its database, such as feed or API credentials. I set it before adding any of those, and it must not change later: anything encrypted with the old key would become unreadable.
 
-I also changed the admin password at first login and renamed the local organisation from the installer's placeholder `ORGNAME` to `SOC-Homelab`, since every event MISP creates is labelled with it.
+I also changed the admin password at first login and renamed the local organization from the installer's placeholder `ORGNAME` to `SOC-Homelab`, since every event MISP creates is labeled with it.
 
 ## Issue: HTTP 500 after the Redis password
 
@@ -487,8 +487,7 @@ The lookup is a snapshot, so I saved the build search as a report (**MISP - Buil
 
 Both servers run in UTC, so the two schedules stay aligned. The first run was scheduled for 12:45 UTC on 18 Oct. Scheduler results are in `index=_internal sourcetype=scheduler savedsearch_name="MISP - Build DNS IOC lookup"`. The equivalent `savedsearches.conf` stanza is in `siem/splunk/saved-searches/`.
 
-
-## Phase 4 (moved there)
+## Moved to Phase 4
 
 - Correlation searches matching `misp_dns_iocs.csv` against `index=dns`, plus IP and hash indicators against network and endpoint data
 - A reviewed allowlist for dual-use indicators, with a reason per entry
@@ -502,4 +501,3 @@ Both servers run in UTC, so the two schedules stay aligned. The first run was sc
 - Suricata rules and a Pi-hole blocklist generated from MISP
 - Feed tuning: expiry or decay for short-lived URLhaus indicators
 - RAM rebalance, then misp01 to 4 GB and a larger buffer pool, if API responses stay slow
-- Splunk-side IOC lookup refreshed on a schedule, so detections don't wait on live API calls

@@ -1,5 +1,7 @@
 # Build Log
 
+[← Back to SOC Homelab](../README.md)
+
 A record of how this SOC was built. Each step has two documents:
 
 - **Summary** (this folder): what was done, the key decisions, and the result. A 2-minute read.
@@ -44,4 +46,4 @@ What's next, and the improvement backlog: [Roadmap](ROADMAP.md).
 
 | Step | Summary | Highlights | Deep dive |
 | --- | --- | --- | --- |
-| 4.1 | [Failed Proxmox logins](19-proxmox-failed-logins.md) | Alert for password guessing, username guessing and failures from any non-admin IP, thresholds from 30 days of history; each condition tested alone with positive and negative cases; worked as TheHive case #2 (true positive, authorised test); found that Sysmon doesn't record browser connections to internal admin UIs | [details](deep-dives/19-proxmox-failed-logins.md) |
+| 4.1 | [Failed Proxmox logins](19-proxmox-failed-logins.md) | Alert for password guessing, username guessing and failures from any non-admin IP, thresholds from 30 days of history; each condition tested alone with positive and negative cases; worked as TheHive case #2 (true positive, authorized test); found that Sysmon doesn't record browser connections to internal admin UIs | [details](deep-dives/19-proxmox-failed-logins.md) |

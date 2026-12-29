@@ -1,5 +1,7 @@
 # Deployment
 
+[← Back to Scripts](../README.md)
+
 Scripts that onboard a system into the SOC.
 
 | Script | Target |

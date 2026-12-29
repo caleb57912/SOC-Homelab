@@ -1,5 +1,7 @@
 # 🗺️ Roadmap
 
+[← Back to SOC Homelab](../README.md)
+
 _Updated 2026-11-13._
 
 Where the build stands, what comes next, and the improvements queued alongside it. Write-ups for every finished step are in the [Build Log](README.md).
@@ -69,7 +71,7 @@ flowchart TB
 
 ## Improvement backlog
 
-Each build step ends with a backlog. These are those items, grouped and put in the order I plan to work them: housekeeping during the baseline week, then what the Phase 4 use cases depend on, then hardening, monitoring of the SOC itself, and tuning once the baseline gives real numbers.
+Each build step ends with a backlog. These are those items, grouped and put in the order I plan to work them: housekeeping first, then what the Phase 4 use cases depend on, then hardening, monitoring of the SOC itself, and tuning with the numbers the baseline gave me.
 
 ```mermaid
 flowchart LR
@@ -84,7 +86,7 @@ flowchart LR
         a1 --> a2 --> a3 --> a4 --> a5 --> a6
     end
 
-    subgraph T2["② Before Phase 4 · use cases need these"]
+    subgraph T2["② Alongside Phase 4 · use cases need these"]
         direction TB
         b1["Shuffle: skip VT/AbuseIPDB<br/>for private IPs"]
         b2["Shuffle: 'lookup failed'<br/>instead of blanks"]
@@ -96,7 +98,7 @@ flowchart LR
         b8["Velociraptor linked to<br/>TheHive/Shuffle"]
         b9["Alert when the daily<br/>baseline run writes 0 rows"]
         b10["Silence alerts<br/>into TheHive"]
-        b11["Investigation search catalog:<br/>saved, parameterised searches as code"]
+        b11["Investigation search catalog:<br/>saved, parameterized searches as code"]
         b1 --> b2 --> b3 --> b4 --> b5 --> b6 --> b7 --> b8 --> b9 --> b10 --> b11
     end
 
@@ -150,4 +152,4 @@ flowchart LR
     class e1,e2,e3,e4,e5,e6,e7 tune
 ```
 
-Backups come first on purpose: Phase 4 triggers detections on live systems, so restore points should exist before that starts.
+Backups come first on purpose: Phase 4 triggers detections on live systems, so restore points matter more with every use case.

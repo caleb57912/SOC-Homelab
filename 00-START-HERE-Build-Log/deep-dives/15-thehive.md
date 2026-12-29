@@ -521,9 +521,9 @@ TheHive listens on `*:9000`, the one port on this VM meant for the network.
 
 In the browser from my PC, at `http://10.30.0.21:9000`:
 
-- **License:** a fresh install runs a 14-day Platinum trial (up to 2 organisations and 5 users). After that TheHive goes read-only without a license; the free Community license is requested through StrangeBee's portal and activated with a challenge/key exchange under **Platform management → License**.
-- **Organisation:** SOC-Homelab, the same name as in MISP. The built-in `admin` organisation is only for platform administration and can't hold cases.
-- **My account:** `caleb@soc.lan` with the **analyst** profile. It can work cases, tasks and observables but can't change the organisation's settings or users. Shuffle gets its own service account in step 3.2.
+- **License:** a fresh install runs a 14-day Platinum trial (up to 2 organizations and 5 users). After that TheHive goes read-only without a license; the free Community license is requested through StrangeBee's portal and activated with a challenge/key exchange under **Platform management → License**.
+- **Organization:** SOC-Homelab, the same name as in MISP. The built-in `admin` organization is only for platform administration and can't hold cases.
+- **My account:** `caleb@soc.lan` with the **analyst** profile. It can work cases, tasks and observables but can't change the organization's settings or users. Shuffle gets its own service account in step 3.2.
 - **Test case #1:** "3.1 test case: TheHive install verification", severity Low, tag `test`, one task, and one observable (`ip` 1.1.1.1, the destination of my Suricata test rule).
 
 ## Reboot test
@@ -606,9 +606,9 @@ All three came back on their own (`active`, `active`, `cassandra up`), the statu
 
 ![The elastic superuser rejected during the password fix, which showed the stored elastic password was also wrong.](../../screenshots/build-log/15-thehive/17-elastic-superuser-401.png)
 
-**Test case #1 in the SOC-Homelab organisation with one task and one observable.**
+**Test case #1 in the SOC-Homelab organization with one task and one observable.**
 
-![Test case #1 in the SOC-Homelab organisation with one task and one observable.](../../screenshots/build-log/15-thehive/18-test-case.png)
+![Test case #1 in the SOC-Homelab organization with one task and one observable.](../../screenshots/build-log/15-thehive/18-test-case.png)
 
 **After a reboot: Elasticsearch and TheHive active, Cassandra running, TheHive answering, 1.2 GiB available.**
 

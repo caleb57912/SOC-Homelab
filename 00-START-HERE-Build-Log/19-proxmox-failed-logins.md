@@ -1,6 +1,6 @@
 # 4.1 · Failed Proxmox Logins
 
-**Result:** A Splunk alert watches the Proxmox web UI and API for password guessing, username guessing and any failed login from a machine other than my admin PC. I built it from the raw logs, set the thresholds from 30 days of history (two typos in a month), tested each condition on its own, and worked the first alert as TheHive case #2: closed as a true positive, authorised test, no impact. The case also turned up a blind spot: Sysmon on my PC doesn't record browser connections to internal web UIs.
+**Result:** A Splunk alert watches the Proxmox web UI and API for password guessing, username guessing and any failed login from a machine other than my admin PC. I built it from the raw logs, set the thresholds from 30 days of history (two typos in a month), tested each condition on its own, and worked the first alert as TheHive case #2: closed as a true positive, authorized test, no impact. The case also turned up a blind spot: Sysmon on my PC doesn't record browser connections to internal web UIs.
 
 ```mermaid
 flowchart LR

@@ -18,7 +18,7 @@ index=network host=192.168.1.3 "authentication failure"
 
 - A PAM login writes two lines per attempt. Only the `pvedaemon` line is written for every realm, so the detection counts that one.
 - Proxmox listens on IPv6 and IPv4, so an IPv4 client appears as `::ffff:192.168.1.11`. Left in, that prefix stops the IP matching every other log source.
-- `msg` separates a wrong password on a real account from a guessed username, which is a different attacker behaviour.
+- `msg` separates a wrong password on a real account from a guessed username, which is a different attacker behavior.
 - Proxmox writes its own timestamp in local time (`-06:00` after DST ended); Splunk read the offset and stored the events in UTC.
 
 ### Extraction
@@ -176,7 +176,7 @@ sysmon-modular keeps Chrome's mDNS traffic (multicast name resolution, abused fo
 
 ### Verdict
 
-True positive, authorised test, no impact. The rule fired on what it claims to detect, six failures in 22 seconds from one IP. A false positive would mean the condition didn't really happen, for example if both log lines per attempt had been counted. Who caused it is the verdict: my own planned test, with no successful login and only web UI traffic. Case closed as True Positive, No Impact.
+True positive, authorized test, no impact. The rule fired on what it claims to detect, six failures in 22 seconds from one IP. A false positive would mean the condition didn't really happen, for example if both log lines per attempt had been counted. Who caused it is the verdict: my own planned test, with no successful login and only web UI traffic. Case closed as True Positive, No Impact.
 
 ## Evidence
 

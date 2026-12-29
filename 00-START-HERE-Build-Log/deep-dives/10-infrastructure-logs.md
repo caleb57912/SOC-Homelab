@@ -149,7 +149,9 @@ flowchart LR
     R --> I[Splunk input<br/>host = 192.168.1.3]
     I --> T[syslog sourcetype transform<br/>host = pve]
     T --> X["search host=192.168.1.3<br/>0 results"]
-``` Splunk's default `syslog` sourcetype rewrites `host` from the hostname inside the message. I chose to keep the IP: the hostname in a syslog header is whatever the sender claims, while the source IP is what rsyslog actually observed. The `props.conf` override disables that rewrite for these files only.
+```
+
+Splunk's default `syslog` sourcetype rewrites `host` from the hostname inside the message. I chose to keep the IP: the hostname in a syslog header is whatever the sender claims, while the source IP is what rsyslog actually observed. The `props.conf` override disables that rewrite for these files only.
 
 ### Events landing 5 hours in the past
 

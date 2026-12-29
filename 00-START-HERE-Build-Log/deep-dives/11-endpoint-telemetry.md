@@ -367,11 +367,10 @@ index=os earliest=-24h
 | `table` on a huge result set | Returns every event; slow and unreadable | `stats` first, then `table` |
 | Filtering after a pipe when it could be before | Splunk pulls everything, then discards it | Put filters in the search part when possible |
 
-
 ## Backlog
 
 - Point the SOC VLAN's DNS at Pi-hole
-- Custom add-on (`TA-soc-homelab`) mapping Pi-hole, UDR and Catalyst data into the CIM
+- Custom add-on (`TA-soc-homelab`) mapping Pi-hole (done in step 2.6), UDR and Catalyst data into the CIM
 - TLS between the forwarder and splunk01 (`sslVerifyServerCert` is currently false)
 - Turn on detections from Security Essentials after a baseline week
 
