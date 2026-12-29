@@ -45,7 +45,7 @@ id splunkfwd 2>/dev/null | grep -q zeek && echo "splunkfwd in zeek: yes" || echo
 id splunkfwd 2>/dev/null | grep -q suricata && echo "splunkfwd in suricata: yes" || echo "splunkfwd in suricata: NO"
 sudo -u splunkfwd head -c 1 /opt/zeek/logs/current/conn.log > /dev/null 2>&1 && echo "reads conn.log: yes" || echo "reads conn.log: NO"
 sudo -u splunkfwd head -c 1 "$EVE" > /dev/null 2>&1 && echo "reads eve.json: yes" || echo "reads eve.json: NO"
-ls /opt/splunkforwarder/etc/apps | grep soc_ || echo "soc_sensor_inputs not deployed"
+find /opt/splunkforwarder/etc/apps -maxdepth 1 -name 'soc_*' -printf '%f\n' | grep . || echo "soc_sensor_inputs not deployed"
 ss -tn | grep -E ":(9997|8089) " || echo "No connection to splunk01"
 
 echo
